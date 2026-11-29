@@ -450,3 +450,41 @@ var QUIZ=[
    {t:'Comfortable, nothing special',s:{normal:2}},
    {t:'Oily again within the hour',s:{oily:2}},
    {t:'Tight on the cheeks, oily on the nose',s:{combo:2}}]},
+ {q:'How often do you get spots or breakouts?',opts:[
+   {t:'Often, all over',s:{oily:2}},
+   {t:'Mostly on the forehead, nose and chin',s:{combo:2}},
+   {t:'Rarely',s:{normal:2,dry:1}},
+   {t:'Rarely — but my skin goes red easily',s:{sens:2}}]},
+ {q:'How does your skin react to new products?',opts:[
+   {t:'Often stings or turns red',s:{sens:2}},
+   {t:'Sometimes — it depends',s:{sens:1,combo:1}},
+   {t:'Rarely reacts at all',s:{normal:1,oily:1}},
+   {t:'I have not tried many products',s:{dry:1,normal:1}}]},
+ {q:'How do moisturisers feel on your skin?',opts:[
+   {t:'They sink in and vanish fast',s:{dry:2}},
+   {t:'They sit greasy on top',s:{oily:2}},
+   {t:'Fine on cheeks, heavy on the forehead',s:{combo:2}},
+   {t:'They sometimes sting',s:{sens:2}},
+   {t:'Just right',s:{normal:2}}]},
+ {q:'In winter, your skin gets…',opts:[
+   {t:'Flaky and rough',s:{dry:2}},
+   {t:'About the same',s:{normal:2}},
+   {t:'Oilier, somehow',s:{oily:2}},
+   {t:'Redder and more reactive',s:{sens:2}},
+   {t:'Dry cheeks, shiny nose',s:{combo:2}}]}
+];
+var PRODUCTS=[
+ {id:'p1',name:'Cetaphil Gentle Skin Cleanser',cat:'Cleanser',size:'125 ml',price:399,opened:'2026-10-05',pao:12,finished:false},
+ {id:'p2',name:'Minimalist Vitamin C 10% Serum',cat:'Serum',size:'30 ml',price:699,opened:'2026-11-02',pao:6,finished:false},
+ {id:'p3',name:'The Derma Co 2% Salicylic Acid Serum',cat:'Treatment',size:'30 ml',price:549,opened:'2026-09-14',pao:6,finished:false},
+ {id:'p4',name:'Neutrogena UltraSheer SPF 50',cat:'Sunscreen',size:'88 ml',price:599,opened:'2026-08-20',pao:12,finished:false},
+ {id:'p5',name:'CeraVe Moisturising Cream',cat:'Moisturiser',size:'100 g',price:899,opened:'2026-11-15',pao:12,finished:false},
+ {id:'p6',name:'Nivea Soft',cat:'Moisturiser',size:'100 ml',price:199,opened:'2026-06-01',pao:12,finished:false},
+ {id:'p7',name:'Plum Green Tea Toner',cat:'Toner',size:'150 ml',price:390,opened:'2026-06-05',pao:6,finished:false},
+ {id:'p8',name:'Dot & Key Sunscreen SPF 50',cat:'Sunscreen',size:'80 g',price:399,opened:'2026-05-10',pao:6,finished:false}
+];
+var INGREDIENTS=[
+ {id:'niacinamide',name:'Niacinamide',does:'Evens out skin tone, calms redness and helps control oil — the all-rounder.',for:'Almost everyone; oily and spot-prone skin especially.',avoid:'No major clashes. It plays well with nearly everything.',slow:''},
+ {id:'hyaluronic',name:'Hyaluronic acid',does:'Pulls water into the skin, so it looks plump and feels less tight.',for:'Dry or dehydrated skin, and anyone in dry weather.',avoid:'No clashes — but put it on damp skin, or it has nothing to grab.',slow:''},
+ {id:'retinol',name:'Retinol',does:'Speeds up skin renewal — softens fine lines and unclogs pores over weeks.',for:'Ageing skin and stubborn spots. Not for use during pregnancy.',avoid:'Do not use the same night as vitamin C or a strong AHA/BHA.',slow:'Start slow: a pea-size amount, 2 nights a week, then build up.'},
+ {id:'vitaminc',name:'Vitamin C',does:'Brightens dull skin and fades dark spots left by old breakouts.',for:'Dull skin, pigmentation and uneven tone.',avoid:'Do not layer it with retinol or a strong acid in the same routine.',slow:'10% is a good starting strength. Keep the bottle out of sunlight.'},
