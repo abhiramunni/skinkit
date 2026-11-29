@@ -230,3 +230,54 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px;colo
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="SkinKit intro">
+  <div class="logo" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 2.2 5.5 5 5.5 8.5a5.5 5.5 0 1 1-11 0C6.5 8 8.5 5.2 12 3z"/><path d="M9.5 11.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+  <h1 aria-label="SkinKit"><span>S</span><span>k</span><span>i</span><span>n</span><span>K</span><span>i</span><span>t</span></h1>
+  <p class="tag">Your skin, sorted. One calm routine, every day.</p>
+  <div class="bar"><i id="introBar"></i></div>
+  <button class="skip" id="introSkip" type="button">Skip intro</button>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 2.2 5.5 5 5.5 8.5a5.5 5.5 0 1 1-11 0C6.5 8 8.5 5.2 12 3z"/><path d="M9.5 11.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>SkinKit</a>
+    <nav>
+      <a href="#quiz">Quiz</a><a href="#routine">Routine</a><a href="#shelf">Shelf</a><a href="#decoder">Ingredients</a><a href="#diary">Diary</a><a href="#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <img src="skinkit-hero.webp" alt="Skincare bottles on a wooden shelf in warm golden-hour light" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="hero-in">
+      <p class="eyebrow">Skincare, without the confusion</p>
+      <h1>Your skin, sorted.</h1>
+      <p class="sub">Find your skin type, build a routine you will actually do, and know exactly when every bottle on your shelf runs out of time.</p>
+      <p><button class="btn gold" type="button" onclick="goTo('quiz')">Find my skin type</button>
+      <button class="btn ghost" type="button" style="color:#fdf8ee;border-color:#fdf8ee" onclick="goTo('routine')">Today's routine</button></p>
+    </div>
+  </div>
+
+  <div class="profile">
+    <div class="card profile-card">
+      <div class="ringwrap">
+        <svg width="86" height="86" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#e5d9c3" stroke-width="9"/><circle id="profileRing" cx="50" cy="50" r="42" fill="none" stroke="#b07d3c" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg>
+        <div class="small muted" style="margin-top:4px">today's routine</div>
+      </div>
+      <div class="profile-txt">
+        <div class="eyebrow">Your skin profile</div>
+        <div class="big" id="profileType">Take the quiz to meet your skin</div>
+        <p class="muted small" id="profileBlurb" style="margin:.3em 0 0">Six quick questions. No email, no account — your answers stay on this device.</p>
+        <div class="row">
+          <span class="pill amber" id="profileStreak">0-day streak</span>
+          <span class="pill terra" id="profileSoon">—</span>
+          <span class="pill grey" id="profileShelf">8 products on the shelf</span>
+        </div>
+      </div>
+      <button class="btn gold" type="button" id="profileQuizBtn">Start the quiz</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat"><div class="n" id="statDone">0 / 8</div><div class="l">routine steps done today</div></div>
