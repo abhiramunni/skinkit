@@ -406,3 +406,47 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px;colo
 
 <footer>
   <div class="wrap">
+    <p><b>SkinKit</b> — your skin, sorted. Built as a single file; your quiz, routine, shelf and diary live only in this browser's local storage.</p>
+    <p>This app shares general skincare information, not medical advice. Prices are indicative. If something on your skin worries you, a dermatologist is the right call — see the red-flag guide above.</p>
+  </div>
+</footer>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="coach-card">
+    <div class="step" id="coachStep">Step 1 of 3</div>
+    <h3 id="coachTitle">First, meet your skin</h3>
+    <p class="muted" id="coachBody">Six quick questions sort you into oily, dry, combination, sensitive or normal — and hand you a starter routine that fits.</p>
+    <div class="row"><button class="btn ghost sm" type="button" id="coachSkip">Skip tour</button><button class="btn gold sm" type="button" id="coachNext">Next</button></div>
+  </div>
+</div>
+<script>
+'use strict';
+function esc(s){return String(s).replace(/[&<>"/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var LS_KEY='skinkit-v1';
+var TYPES=['oily','dry','combo','sens','normal'];
+var TYPE_LABEL={oily:'Oily',dry:'Dry',combo:'Combination',sens:'Sensitive',normal:'Normal'};
+var TYPE_BLURB={
+  oily:'Shine by noon, bigger pores, spots that come and go. Your skin makes plenty of oil — the job is balance, not stripping it dry.',
+  dry:'Tight after washing, sometimes flaky, drinks moisturiser fast. Your skin needs water first, then a cream that seals it in.',
+  combo:'Oily on the forehead and nose, normal or dry on the cheeks. Two zones, one routine — treat the T-zone, be gentle with the rest.',
+  sens:'Stings, flushes or turns red easily. Your skin wants the simplest routine possible — fragrance-free, patch-tested, introduced slowly.',
+  normal:'Comfortable most days, rarely dramatic. Your job is maintenance: protect it, and add one active only if you want a specific result.'
+};
+var TYPE_ROUTINE={
+  oily:{am:['Gentle gel cleanser','Niacinamide serum','Light gel moisturiser','Sunscreen SPF 50'],pm:['Gentle cleanser','Salicylic acid, 2–3 nights a week','Light moisturiser']},
+  dry:{am:['Cream cleanser (no foam)','Hyaluronic acid on damp skin','Rich moisturising cream','Sunscreen SPF 50'],pm:['Cream cleanser','Ceramide-rich moisturiser','Skip the foaming wash at night']},
+  combo:{am:['Gentle cleanser','Light moisturiser','Sunscreen SPF 50'],pm:['Gentle cleanser','Treatment on the T-zone only','Moisturiser']},
+  sens:{am:['Lukewarm water rinse','Fragrance-free moisturiser','Mineral SPF 50'],pm:['Gentle fragrance-free cleanser','Fragrance-free moisturiser','Patch-test anything new first']},
+  normal:{am:['Gentle cleanser','Vitamin C serum','Moisturiser','Sunscreen SPF 50'],pm:['Gentle cleanser','Moisturiser','Retinol twice a week, if you like']}
+};
+var QUIZ=[
+ {q:'By noon, how does your face look?',opts:[
+   {t:'Shiny all over',s:{oily:2}},
+   {t:'Shiny only on the forehead and nose',s:{combo:2}},
+   {t:'Fine — no real shine',s:{normal:1,dry:1}},
+   {t:'A bit dull and tight',s:{dry:2}}]},
+ {q:'Right after washing, how does your skin feel?',opts:[
+   {t:'Tight and dry',s:{dry:2}},
+   {t:'Comfortable, nothing special',s:{normal:2}},
+   {t:'Oily again within the hour',s:{oily:2}},
+   {t:'Tight on the cheeks, oily on the nose',s:{combo:2}}]},
