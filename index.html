@@ -739,3 +739,66 @@ function renderRoutine(){
   document.getElementById('statStreak').textContent=streakDays()+(streakDays()===1?' day':' days');
 }
 function afterRoutineChange(){
+  var total=routineTotal(), done=routineDone();
+  if(total>0 && done===total) state.doneDays[todayStr()]=true;
+  else delete state.doneDays[todayStr()];
+  save(); renderRoutine(); renderProfile();
+}
+function initRoutine(){
+  document.getElementById('markAllBtn').addEventListener('click',function(){
+    state.routine.am.concat(state.routine.pm).forEach(function(s){ s.done=true; });
+    afterRoutineChange();
+  });
+  document.getElementById('resetDayBtn').addEventListener('click',function(){
+    state.routine.am.concat(state.routine.pm).forEach(function(s){ s.done=false; });
+    afterRoutineChange();
+  });
+  document.querySelectorAll('[data-add]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var key=b.getAttribute('data-add');
+      var inp=document.getElementById(key+'New');
+      var name=(inp.value||'').trim();
+      if(!name) return;
+      state.routine[key].push({id:key+Date.now(),name:name,why:'Added by you',done:false});
+      inp.value=''; save(); renderRoutine();
+    });
+  });
+}
+/* ---------- profile / stats ---------- */
+function renderProfile(){
+  var done=routineDone(), total=routineTotal();
+  var pct=total?done/total:0;
+  document.getElementById('profileRing').setAttribute('stroke-dashoffset',String((263.9*(1-pct)).toFixed(1)));
+  document.getElementById('profileStreak').textContent=streakDays()+'-day streak';
+  var soon=0, expired=0, first=null;
+  state.products.forEach(function(p){
+    var st=expiryStatus(p,todayStr());
+    if(st==='soon') soon++;
+    if(st==='expired') expired++;
+    if(st!=='expired' && st!=='finished' && (!first || expiryOf(p,todayStr()).days<expiryOf(first,todayStr()).days)) first=p;
+  });
+  document.getElementById('profileSoon').textContent=expired?expired+' expired · use first: '+(first?first.name:'—'):soon?soon+' expiring soon · use first: '+(first?first.name:'—'):'Shelf is healthy';
+  document.getElementById('profileShelf').textContent=state.products.filter(function(p){return !p.finished;}).length+' products on the shelf';
+  document.getElementById('statSoon').textContent=soon+(soon===1?' expiring soon':' expiring soon');
+  document.getElementById('statDiary').textContent=diaryStreak()+(diaryStreak()===1?' day':' days');
+  if(state.quiz.done){
+    var t=state.quiz.type;
+    document.getElementById('profileType').textContent=TYPE_LABEL[t]+' skin';
+    document.getElementById('profileBlurb').textContent=TYPE_BLURB[t];
+    document.getElementById('profileQuizBtn').textContent='Retake the quiz';
+  }
+}
+/* ---------- shelf UI ---------- */
+function renderShelf(){
+  var rail=document.getElementById('shelfRail');
+  var today=todayStr();
+  var soon=0, expired=0;
+  var sorted=state.products.slice().sort(function(a,b){ return expiryOf(a,today).days-expiryOf(b,today).days; });
+  var useFirst=null;
+  sorted.forEach(function(p){ if(!p.finished && expiryStatus(p,today)!=='expired' && !useFirst) useFirst=p; });
+  rail.innerHTML=sorted.map(function(p){
+    var ex=expiryOf(p,today), st=expiryStatus(p,today);
+    if(st==='soon') soon++;
+    if(st==='expired') expired++;
+    var pill, expTxt, barCls, barPct;
+    if(st==='finished'){ pill='<span class="pill grey">Finished</span>'; expTxt='Finished — well used.'; barCls=''; barPct=100; }
