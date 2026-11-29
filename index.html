@@ -677,3 +677,65 @@ function renderQuiz(){
   body.querySelectorAll('.opt').forEach(function(b){
     b.addEventListener('click',function(){
       state.quiz.answers[quizStep]=+b.getAttribute('data-qi');
+      save(); renderQuiz();
+    });
+  });
+  back.style.display=quizStep>0?'':'none';
+  next.textContent=quizStep===QUIZ.length-1?'See my skin type':'Next question';
+  next.disabled=state.quiz.answers[quizStep]==null;
+  st.textContent='Question '+(quizStep+1)+' of '+QUIZ.length;
+}
+function initQuiz(){
+  document.getElementById('quizNext').addEventListener('click',function(){
+    if(state.quiz.answers[quizStep]==null) return;
+    if(quizStep===QUIZ.length-1){
+      var r=quizScore(state.quiz.answers);
+      state.quiz.type=r.type; state.quiz.done=true;
+      save(); renderQuiz(); renderProfile();
+    } else { quizStep++; renderQuiz(); }
+  });
+  document.getElementById('quizBack').addEventListener('click',function(){ if(quizStep>0){ quizStep--; renderQuiz(); } });
+  document.getElementById('quizReset').addEventListener('click',function(){
+    state.quiz={answers:[],type:null,done:false}; quizStep=0; save(); renderQuiz(); renderProfile();
+  });
+  document.getElementById('profileQuizBtn').addEventListener('click',function(){
+    goTo('quiz');
+  });
+}
+/* ---------- routine UI ---------- */
+function renderRoutine(){
+  var today=todayStr();
+  document.getElementById('routineDate').textContent='Today, '+fmtDate(today)+' 2026';
+  [['am','amSteps','amCount'],['pm','pmSteps','pmCount']].forEach(function(cfg){
+    var key=cfg[0], list=document.getElementById(cfg[1]);
+    var done=state.routine[key].filter(function(s){return s.done;}).length;
+    document.getElementById(cfg[2]).textContent=done+' / '+state.routine[key].length;
+    list.innerHTML=state.routine[key].map(function(s,i){
+      return '<li class="step'+(s.done?' done':'')+'"><span class="dot">'+(i+1)+'</span><div class="stxt"><div class="nm">'+esc(s.name)+'</div><div class="why">'+esc(s.why||'')+'</div></div><button type="button" class="tick" data-key="'+key+'" data-i="'+i+'">'+(s.done?'Done':'Tap when done')+'</button><button type="button" class="x" data-del="'+key+'" data-i="'+i+'" aria-label="Remove step">×</button></li>';
+    }).join('');
+  });
+  document.querySelectorAll('#routine .tick').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=state.routine[b.getAttribute('data-key')][+b.getAttribute('data-i')];
+      s.done=!s.done; save(); afterRoutineChange();
+    });
+  });
+  document.querySelectorAll('#routine .x').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.routine[b.getAttribute('data-del')].splice(+b.getAttribute('data-i'),1);
+      save(); afterRoutineChange();
+    });
+  });
+  var total=routineTotal(), done=routineDone();
+  var pct=total?Math.round(done/total*100):0;
+  document.getElementById('routinePct').textContent=pct+'%';
+  document.getElementById('routineRing').setAttribute('stroke-dashoffset',String((301.6*(1-done/Math.max(total,1))).toFixed(1)));
+  document.getElementById('routineMsg').textContent=
+    done===0?'Nothing done yet — start with your cleanser.':
+    done===total?'All done. Your skin thanks you — see you tonight.':
+    done+' of '+total+' steps done. Keep going — sunscreen is still waiting.';
+  document.getElementById('routineStreak').textContent=streakDays()+(streakDays()===1?' day':' days');
+  document.getElementById('statDone').textContent=done+' / '+total;
+  document.getElementById('statStreak').textContent=streakDays()+(streakDays()===1?' day':' days');
+}
+function afterRoutineChange(){
