@@ -421,7 +421,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px;colo
 </div>
 <script>
 'use strict';
-function esc(s){return String(s).replace(/[&<>"/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var LS_KEY='skinkit-v1';
 var TYPES=['oily','dry','combo','sens','normal'];
 var TYPE_LABEL={oily:'Oily',dry:'Dry',combo:'Combination',sens:'Sensitive',normal:'Normal'};
