@@ -802,3 +802,41 @@ function renderShelf(){
     if(st==='expired') expired++;
     var pill, expTxt, barCls, barPct;
     if(st==='finished'){ pill='<span class="pill grey">Finished</span>'; expTxt='Finished — well used.'; barCls=''; barPct=100; }
+    else if(st==='expired'){ pill='<span class="pill red">Expired</span>'; expTxt='Expired '+(-ex.days)+' days ago ('+fmtDate(ex.expiry)+') — time to bin it.'; barCls='expired'; barPct=100; }
+    else if(st==='soon'){ pill='<span class="pill terra">Expiring soon</span>'; expTxt=ex.days+' days left — expires '+fmtDate(ex.expiry)+'.'; barCls='soon'; barPct=Math.max(8,Math.round(ex.days/30*100)); }
+    else { pill='<span class="pill green">Good for now</span>'; expTxt=ex.days+' days left — expires '+fmtDate(ex.expiry)+'.'; barCls=''; barPct=Math.min(100,Math.round(ex.days/365*100)); }
+    var firstBadge=(useFirst && useFirst.id===p.id)?' <span class="pill amber">Use first</span>':'';
+    return '<article class="card shelf-card'+(p.finished?' finished':'')+'"><span class="cat">'+esc(p.cat)+'</span><div class="nm">'+esc(p.name)+'</div><div class="meta">'+esc(p.size)+' · opened '+fmtDate(p.opened)+' · PAO '+p.pao+' months</div><div class="price">₹'+esc(p.price)+'</div><div>'+pill+firstBadge+'</div><div class="exp">'+expTxt+'</div><div class="expbar"><i class="'+barCls+'" style="width:'+barPct+'%"></i></div><div class="actions"><button class="btn ghost sm" type="button" data-finish="'+p.id+'">'+(p.finished?'Reopen':'Mark finished')+'</button><button class="btn ghost sm" type="button" data-delp="'+p.id+'">Delete</button></div></article>';
+  }).join('');
+  document.getElementById('shelfSummary').textContent=soon+(soon===1?' expiring soon':' expiring soon')+' · '+expired+(expired===1?' expired':' expired');
+  rail.querySelectorAll('[data-finish]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var p=state.products.find(function(x){return x.id===b.getAttribute('data-finish');});
+      if(p){ p.finished=!p.finished; save(); renderShelf(); renderProfile(); }
+    });
+  });
+  rail.querySelectorAll('[data-delp]').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.products=state.products.filter(function(x){return x.id!==b.getAttribute('data-delp');});
+      save(); renderShelf(); renderProfile();
+    });
+  });
+}
+function initShelf(){
+  document.getElementById('addProductBtn').addEventListener('click',function(){
+    var name=(document.getElementById('npName').value||'').trim();
+    if(!name) return;
+    var price=+document.getElementById('npPrice').value||0;
+    state.products.push({id:'p'+Date.now(),name:name,cat:document.getElementById('npCat').value,size:(document.getElementById('npSize').value||'—').trim(),price:price,opened:document.getElementById('npOpened').value||todayStr(),pao:+document.getElementById('npPao').value,finished:false});
+    document.getElementById('npName').value=''; document.getElementById('npSize').value=''; document.getElementById('npPrice').value='';
+    save(); renderShelf(); renderProfile();
+  });
+}
+/* ---------- decoder UI ---------- */
+var ingSel='niacinamide';
+function renderDecoder(){
+  var q=(document.getElementById('ingSearch').value||'').toLowerCase();
+  var chips=document.getElementById('ingChips');
+  var list=INGREDIENTS.filter(function(g){ return !q || g.name.toLowerCase().indexOf(q)>-1; });
+  chips.innerHTML=list.length?list.map(function(g){
+    return '<button type="button" class="chip'+(g.id===ingSel?' on':'')+'" data-ing="'+g.id+'">'+esc(g.name)+'</button>';
