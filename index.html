@@ -315,3 +315,38 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px;colo
       </div>
     </div>
     <div class="card ringcard">
+      <div class="rwrap">
+        <svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="#e5d9c3" stroke-width="10"/><circle id="routineRing" cx="55" cy="55" r="48" fill="none" stroke="#c05b2e" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
+        <div class="rc"><b id="routinePct">0%</b><span>done today</span></div>
+      </div>
+      <div style="flex:1;min-width:220px">
+        <h3 style="margin:0" id="routineMsg">Nothing done yet — start with your cleanser.</h3>
+        <p class="muted small" id="routineSub" style="margin:.3em 0 0">Finishing both AM and PM counts as one streak day. Your current streak is <b id="routineStreak">0 days</b>.</p>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn gold sm" type="button" id="markAllBtn">Mark all done</button>
+          <button class="btn ghost sm" type="button" id="resetDayBtn">Reset today</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="shelf">
+    <div class="sec-head"><div><p class="eyebrow">Step 3 · The vanity shelf</p><h2>What's on your shelf — and when it expires</h2><p class="muted" style="margin:0">Skincare goes off after opening. The date that matters is opened date + PAO (period after opening), not the printed date.</p></div><span class="pill terra" id="shelfSummary">1 expiring soon · 1 expired</span></div>
+    <div class="rail" id="shelfRail"></div>
+    <p class="helper">Prices are indicative, for Indian online stores in late 2026 — check before buying. “Use first” means it expires soonest, so finish that bottle before opening a new one.</p>
+    <div class="card addform">
+      <input id="npName" type="text" placeholder="Product name — e.g. Simple Refreshing Face Wash" maxlength="70">
+      <select id="npCat"><option>Cleanser</option><option>Toner</option><option>Serum</option><option>Treatment</option><option>Moisturiser</option><option>Sunscreen</option><option>Other</option></select>
+      <input id="npSize" type="text" placeholder="Size — e.g. 150 ml" maxlength="20">
+      <input id="npPrice" type="number" min="0" step="1" placeholder="Price ₹">
+      <input id="npOpened" type="date" value="2026-11-29">
+      <select id="npPao"><option value="3">PAO 3 months</option><option value="6" selected>PAO 6 months</option><option value="9">PAO 9 months</option><option value="12">PAO 12 months</option><option value="24">PAO 24 months</option></select>
+      <div class="full"><button class="btn gold" type="button" id="addProductBtn">Add to my shelf</button> <span class="muted small">PAO is the little open-jar symbol on the pack — the number inside it is the months.</span></div>
+    </div>
+  </section>
+
+  <section id="decoder">
+    <div class="sec-head"><div><p class="eyebrow">Step 4 · Read the label</p><h2>The ingredient decoder</h2><p class="muted" style="margin:0">Tap an ingredient to see what it actually does, who it suits, and what never to mix it with.</p></div></div>
+    <div class="decoder">
+      <div>
+        <input class="search" id="ingSearch" type="text" placeholder="Search an ingredient — try “retinol”…” aria-label="Search ingredients">
+        <div class="chips" id="ingChips"></div>
