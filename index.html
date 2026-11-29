@@ -531,3 +531,85 @@ function defaultState(){
       {id:'am5',name:'Sunscreen SPF 50',why:'The one step you never skip',done:false}],
     pm:[
       {id:'pm1',name:'Gentle cleanser',why:'Removes sunscreen, sweat and the day',done:false},
+      {id:'pm2',name:'Treatment',why:'Your serum of the night — retinol or acid',done:false},
+      {id:'pm3',name:'Moisturiser',why:'Repairs the barrier overnight',done:false}]},
+    doneDays:{'2026-11-26':true,'2026-11-27':true,'2026-11-28':true},
+    products:PRODUCTS.map(function(p){return Object.assign({},p);}),
+    diary:[
+      {date:'2026-11-23',feel:'okay',breakouts:1,note:'Slept late, skipped night cream'},
+      {date:'2026-11-24',feel:'great',breakouts:0,note:'Eight hours of sleep'},
+      {date:'2026-11-25',feel:'okay',breakouts:2,note:'Tried the new vitamin C serum'},
+      {date:'2026-11-26',feel:'rough',breakouts:3,note:'Late night, oily takeaway'},
+      {date:'2026-11-27',feel:'rough',breakouts:2,note:'Late night again'},
+      {date:'2026-11-28',feel:'great',breakouts:0,note:'Good sleep, lots of water'},
+      {date:'2026-11-29',feel:'okay',breakouts:0,note:'Today — check in tonight'}
+    ],
+    diaryFeel:'okay'
+  };
+}
+var state;
+function load(){
+  try{
+    var raw=localStorage.getItem(LS_KEY);
+    if(raw){ state=JSON.parse(raw); if(state && state.v===1) return; }
+  }catch(e){}
+  state=defaultState();
+}
+function save(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(state)); }catch(e){} }
+var SK={NOW:null};
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){
+  if(SK.NOW) return SK.NOW;
+  var d=new Date();
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function parseDate(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+function fmtDate(s){
+  var d=parseDate(s);
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.getDate()+' '+M[d.getMonth()];
+}
+function addMonths(dateStr,months){
+  var d=parseDate(dateStr);
+  var day=d.getDate();
+  var y=d.getFullYear(), m=d.getMonth()+months;
+  y+=Math.floor(m/12); m=((m%12)+12)%12;
+  var last=new Date(y,m+1,0).getDate();
+  return new Date(y,m,Math.min(day,last));
+}
+function daysBetween(a,b){ return Math.round((parseDate(b)-parseDate(a))/86400000); }
+function goTo(id){ var el=document.getElementById(id); if(el && el.scrollIntoView){ try{ el.scrollIntoView({behavior:'smooth'}); }catch(e){} } }
+function expiryOf(p,today){
+  var exp=addMonths(p.opened,p.pao);
+  var expStr=exp.getFullYear()+'-'+pad(exp.getMonth()+1)+'-'+pad(exp.getDate());
+  return {expiry:expStr, days:daysBetween(today,expStr)};
+}
+function expiryStatus(p,today){
+  if(p.finished) return 'finished';
+  var d=expiryOf(p,today).days;
+  if(d<0) return 'expired';
+  if(d<=30) return 'soon';
+  return 'fine';
+}
+function quizScore(answers){
+  var scores={oily:0,dry:0,combo:0,sens:0,normal:0};
+  answers.forEach(function(ai,qi){
+    var opt=QUIZ[qi] && QUIZ[qi].opts[ai];
+    if(!opt) return;
+    Object.keys(opt.s).forEach(function(k){ scores[k]+=opt.s[k]; });
+  });
+  var best=TYPES[0];
+  TYPES.forEach(function(t){ if(scores[t]>scores[best]) best=t; });
+  return {scores:scores,type:best};
+}
+function routineTotal(){ return state.routine.am.length+state.routine.pm.length; }
+function routineDone(){
+  var n=0;
+  state.routine.am.concat(state.routine.pm).forEach(function(s){ if(s.done) n++; });
+  return n;
+}
+function streakDays(){
+  var n=0, d=parseDate(todayStr());
+  if(!state.doneDays[todayStr()]) d=new Date(d.getTime()-86400000);
+  while(true){
+    var k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
