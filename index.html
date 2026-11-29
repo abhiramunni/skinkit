@@ -946,3 +946,78 @@ function initSettings(){
       eraseArm=true;
       document.getElementById('eraseBtn').textContent='Tap again to erase everything';
       document.getElementById('eraseNote').textContent='Second tap wipes the quiz, routine, shelf and diary from this browser. This cannot be undone.';
+      setTimeout(function(){ eraseArm=false; document.getElementById('eraseBtn').textContent='Erase everything'; document.getElementById('eraseNote').textContent='Erase asks twice — nothing is deleted on the first tap.'; },4000);
+      return;
+    }
+    try{ localStorage.removeItem(LS_KEY); }catch(e){}
+    state=defaultState(); quizStep=0; eraseArm=false;
+    document.getElementById('eraseBtn').textContent='Erase everything';
+    renderAll();
+  });
+  document.getElementById('coachBtn').addEventListener('click',function(){ startCoach(); });
+}
+/* ---------- coach ---------- */
+var COACH=[
+ {t:'First, meet your skin',b:'Six quick questions sort you into oily, dry, combination, sensitive or normal — and hand you a starter routine that fits.'},
+ {t:'Then, tick off your routine',b:'Morning protects, night repairs. Tap each step when it is done, and your streak grows one day at a time.'},
+ {t:'Finally, mind your shelf',b:'Every product has an expiry countdown from the day you opened it. The “use first” badge tells you which bottle to finish next.'}
+];
+var coachStep=0;
+function startCoach(){
+  coachStep=0; showCoach();
+  document.getElementById('coach').classList.add('show');
+  goTo('quiz');
+}
+function showCoach(){
+  document.getElementById('coachStep').textContent='Step '+(coachStep+1)+' of 3';
+  document.getElementById('coachTitle').textContent=COACH[coachStep].t;
+  document.getElementById('coachBody').textContent=COACH[coachStep].b;
+  document.getElementById('coachNext').textContent=coachStep===2?'Done':'Next';
+}
+function initCoach(){
+  document.getElementById('coachNext').addEventListener('click',function(){
+    if(coachStep===2){
+      document.getElementById('coach').classList.remove('show');
+      state.coachDone=true; save();
+    } else { coachStep++; showCoach(); }
+  });
+  document.getElementById('coachSkip').addEventListener('click',function(){
+    document.getElementById('coach').classList.remove('show');
+    state.coachDone=true; save();
+  });
+}
+/* ---------- intro ---------- */
+function initIntro(){
+  var intro=document.getElementById('intro');
+  var bar=document.getElementById('introBar');
+  var quick=state.seenIntro;
+  if(quick) intro.classList.add('quick');
+  var total=quick?900:4000, start=Date.now(), done=false;
+  function hide(){
+    if(done) return; done=true;
+    intro.classList.add('hide');
+    state.seenIntro=true; save();
+    setTimeout(function(){ intro.style.display='none'; },700);
+  }
+  var iv=setInterval(function(){
+    var p=Math.min(1,(Date.now()-start)/total);
+    bar.style.width=Math.round(p*100)+'%';
+    if(p>=1){ clearInterval(iv); hide(); }
+  },60);
+  document.getElementById('introSkip').addEventListener('click',function(){ clearInterval(iv); hide(); });
+  intro.addEventListener('click',function(e){ if(e.target===intro){ clearInterval(iv); hide(); } });
+}
+/* ---------- boot ---------- */
+function renderAll(){
+  renderQuiz(); renderRoutine(); renderShelf(); renderDecoder(); renderDiary(); renderStatic(); renderProfile();
+}
+function init(){
+  load();
+  renderAll();
+  initQuiz(); initRoutine(); initShelf(); initDecoder(); initDiary(); initSettings(); initCoach(); initIntro();
+  if(!state.coachDone){ setTimeout(startCoach, 4300); }
+}
+try{ init(); }catch(e){ if(window.console) console.error(e); }
+</script>
+</body>
+</html>
