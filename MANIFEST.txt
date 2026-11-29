@@ -1,0 +1,52 @@
+SkinKit — Your Skin, Sorted (noon slot, Sun 29 Nov 2026)
+Repo (to publish): abhiramunni/skinkit — parent handles the GitHub publish via browser.
+QA: 120/120 headless jsdom assertions, node --check OK (both index.html and index-publish.html scripts), zero uncaught JS errors.
+Publish file: index-publish.html 69,978 bytes, 1,023 lines; 21 pubchunks (p01..p21), reassembly byte-identical to index-publish.html.
+Planned commits: 28 total (1 README, 2 hero photo, 3 flat-lay photo, 4-24 index.html parts 1-21, 25 qa-test.js, 26 .nojekyll, 27 LICENSE, 28 MANIFEST.txt).
+
+Files:
+LICENSE  1069 bytes
+README.md  4491 bytes
+build.py  2143 bytes
+index-publish.html  69978 bytes
+index.html  1305571 bytes
+make-publish.py  779 bytes
+qa-test.js  13112 bytes
+split-publish.py  915 bytes
+assets/media-generation-skinkit-flatlay-1795938685.json  631 bytes
+assets/media-generation-skinkit-hero-1795938687.json  630 bytes
+assets/skinkit-flatlay.b64  781940 bytes
+assets/skinkit-flatlay.webp  586454 bytes
+assets/skinkit-hero.b64  453644 bytes
+assets/skinkit-hero.webp  340232 bytes
+chunks/c01.html  7443 bytes
+chunks/c02.html  4701 bytes
+chunks/c03.html  4465 bytes
+chunks/c04.html  3769 bytes
+chunks/c05.html  4127 bytes
+chunks/c06.html  2593 bytes
+chunks/c07.html  4002 bytes
+chunks/c08.html  16832 bytes
+chunks/c09.html  13169 bytes
+chunks/c10.html  9046 bytes
+pubchunks/p01.html  3271 bytes
+pubchunks/p02.html  3386 bytes
+pubchunks/p03.html  3387 bytes
+pubchunks/p04.html  3375 bytes
+pubchunks/p05.html  3195 bytes
+pubchunks/p06.html  3327 bytes
+pubchunks/p07.html  3396 bytes
+pubchunks/p08.html  3314 bytes
+pubchunks/p09.html  3395 bytes
+pubchunks/p10.html  3347 bytes
+pubchunks/p11.html  3225 bytes
+pubchunks/p12.html  3352 bytes
+pubchunks/p13.html  3361 bytes
+pubchunks/p14.html  3373 bytes
+pubchunks/p15.html  3377 bytes
+pubchunks/p16.html  3390 bytes
+pubchunks/p17.html  3244 bytes
+pubchunks/p18.html  3304 bytes
+pubchunks/p19.html  3396 bytes
+pubchunks/p20.html  3251 bytes
+pubchunks/p21.html  3312 bytes
