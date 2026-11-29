@@ -350,3 +350,59 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px;colo
       <div>
         <input class="search" id="ingSearch" type="text" placeholder="Search an ingredient — try “retinol”…” aria-label="Search ingredients">
         <div class="chips" id="ingChips"></div>
+        <p class="helper" style="margin-top:14px"><b>The golden rule:</b> introduce one new active at a time, two weeks apart. If your skin stings, flake or breaks out badly, stop the newest product first — not everything at once.</p>
+      </div>
+      <div class="card ing-card" id="ingCard"></div>
+    </div>
+  </section>
+  <section id="diary">
+    <div class="sec-head"><div><p class="eyebrow">Step 5 · Notice the pattern</p><h2>Your skin diary</h2><p class="muted" style="margin:0">One honest check-in a day. Patterns — sleep, new products, food — show up here before they show up in the mirror.</p></div><span class="pill green" id="diaryStreak">7-day log streak</span></div>
+    <div class="diary-strip" id="diaryStrip"></div>
+    <div class="card checkin">
+      <b>Today, <span id="checkinDate">29 Nov</span>:</b>
+      <div class="feelbtns" id="feelBtns">
+        <button class="feelbtn" type="button" data-feel="great">Great</button>
+        <button class="feelbtn on" type="button" data-feel="okay">Okay</button>
+        <button class="feelbtn" type="button" data-feel="rough">Rough</button>
+      </div>
+      <label class="small muted">Breakouts <input id="diaryBreakouts" type="number" min="0" max="20" value="0"></label>
+      <input id="diaryNote" type="text" placeholder="A short note — sleep, food, a new product…" maxlength="90" value="Today — check in tonight">
+      <button class="btn gold sm" type="button" id="saveDiaryBtn">Save today's check-in</button>
+    </div>
+    <div class="card pattern" id="diaryPattern"></div>
+  </section>
+
+  <section id="amounts">
+    <div class="sec-head"><div><p class="eyebrow">How much is enough?</p><h2>The right amount, in plain words</h2><p class="muted" style="margin:0">Most people use far too much serum and far too little sunscreen. These are for your whole face.</p></div></div>
+    <div class="amounts" id="amountGrid"></div>
+  </section>
+
+  <div class="band">
+    <img src="skinkit-flatlay.webp" alt="Skincare flat-lay on linen — cleanser, facial oil, balm and cotton pads" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="band-in">
+      <h2>Three products are a routine.</h2>
+      <p>Cleanser, moisturiser, sunscreen. Everything else is an extra — add one at a time, and only if your skin asks for it.</p>
+    </div>
+  </div>
+
+  <section id="guides">
+    <div class="sec-head"><div><p class="eyebrow">Learn it once, use it forever</p><h2>Six guides, in plain words</h2></div></div>
+    <div class="guides" id="guideGrid"></div>
+  </section>
+
+  <section id="settings">
+    <div class="sec-head"><div><p class="eyebrow">Your data</p><h2>Settings</h2><p class="muted" style="margin:0">Everything lives in this browser only. Nothing is uploaded anywhere.</p></div></div>
+    <div class="card settings">
+      <button class="btn sm" type="button" id="copySummaryBtn">Copy my summary</button>
+      <button class="btn ghost sm" type="button" id="removeSamplesBtn">Remove sample data</button>
+      <button class="btn ghost sm" type="button" id="coachBtn">Replay the 3-step tour</button>
+      <span class="spacer"></span>
+      <button class="btn danger sm" type="button" id="eraseBtn">Erase everything</button>
+    </div>
+    <p class="small muted" id="eraseNote">Erase asks twice — nothing is deleted on the first tap.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
