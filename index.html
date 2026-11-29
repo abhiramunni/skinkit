@@ -891,3 +891,58 @@ function initDiary(){
       feel=b.getAttribute('data-feel');
       document.querySelectorAll('#feelBtns .feelbtn').forEach(function(x){ x.classList.toggle('on',x===b); });
     });
+  });
+  document.getElementById('saveDiaryBtn').addEventListener('click',function(){
+    var t=todayStr();
+    var entry={date:t,feel:feel,breakouts:Math.max(0,+document.getElementById('diaryBreakouts').value||0),note:(document.getElementById('diaryNote').value||'').trim()||'No note'};
+    var i=state.diary.findIndex(function(e){return e.date===t;});
+    if(i>-1) state.diary[i]=entry; else state.diary.push(entry);
+    save(); renderDiary(); renderProfile();
+  });
+}
+/* ---------- amounts + guides ---------- */
+function renderStatic(){
+  document.getElementById('amountGrid').innerHTML=AMOUNTS.map(function(a){
+    return '<div class="card amount"><svg class="blob" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+a.r+'" fill="#d9a441"/><circle cx="32" cy="32" r="'+Math.max(2,a.r-6)+'" fill="#c05b2e" opacity=".55"/></svg><div class="nm">'+esc(a.n)+'</div><div class="amt">'+esc(a.a)+'</div><p class="muted small" style="margin:.3em 0 0">'+esc(a.w)+'</p></div>';
+  }).join('');
+  document.getElementById('guideGrid').innerHTML=GUIDES.map(function(g,i){
+    return '<article class="card guide"><div class="num">0'+(i+1)+'</div><h3>'+esc(g.t)+'</h3>'+g.b+'</article>';
+  }).join('');
+}
+/* ---------- settings ---------- */
+var eraseArm=false;
+function copySummary(){
+  var done=routineDone(), total=routineTotal();
+  var soon=state.products.filter(function(p){return expiryStatus(p,todayStr())==='soon';}).length;
+  var exp=state.products.filter(function(p){return expiryStatus(p,todayStr())==='expired';}).length;
+  var txt='SkinKit summary — '+fmtDate(todayStr())+' 2026\n'+
+    'Skin type: '+(state.quiz.done?TYPE_LABEL[state.quiz.type]:'not taken yet')+'\n'+
+    'Routine today: '+done+' of '+total+' steps done · '+streakDays()+'-day streak\n'+
+    'Shelf: '+state.products.filter(function(p){return !p.finished;}).length+' products · '+soon+' expiring soon · '+exp+' expired\n'+
+    'Diary: '+diaryStreak()+'-day log streak · '+diarySummary().spots+' breakouts this week';
+  var done2=false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); done2=true; }
+  }catch(e){}
+  if(!done2){
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    ta.remove();
+  }
+  var b=document.getElementById('copySummaryBtn');
+  b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy my summary'; },1800);
+}
+function initSettings(){
+  document.getElementById('copySummaryBtn').addEventListener('click',copySummary);
+  document.getElementById('removeSamplesBtn').addEventListener('click',function(){
+    if(!state.samples) return;
+    state.samples=false;
+    state.products=[]; state.diary=[]; state.doneDays={};
+    state.quiz={answers:[],type:null,done:false}; quizStep=0;
+    save(); renderAll();
+  });
+  document.getElementById('eraseBtn').addEventListener('click',function(){
+    if(!eraseArm){
+      eraseArm=true;
+      document.getElementById('eraseBtn').textContent='Tap again to erase everything';
+      document.getElementById('eraseNote').textContent='Second tap wipes the quiz, routine, shelf and diary from this browser. This cannot be undone.';
