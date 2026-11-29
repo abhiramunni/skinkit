@@ -504,3 +504,30 @@ var INGREDIENTS=[
  {id:'bha',name:'BHA (beta hydroxy acid)',does:'Pore exfoliants — salicylic acid works inside the pore, not just on the surface.',for:'Oily skin, blackheads and clogged pores.',avoid:'Do not use the same night as retinol.',slow:'Start slow: 2–3 times a week.'}
 ];
 var GUIDES=[
+ {t:'The patch test, in 3 steps',b:'<ol><li>Dab a little product behind your ear or along your jaw — never on your whole face first.</li><li>Wait 24 hours. Use nothing new on that spot.</li><li>No redness, itching or bumps? It is safe to use. Any reaction means stop — that product is not for you.</li></ol>'},
+ {t:'Purging vs breaking out',b:'<p><b>Purging</b> happens when a new active (retinol, AHA, BHA) speeds up renewal: spots appear where you usually get them, heal faster than normal, and settle within 4–6 weeks.</p><p><b>Breaking out</b> is different: spots in new places, painful or cystic, and getting worse week after week. That product is irritating you — stop it.</p>'},
+ {t:'Sunscreen: the reapply rule',b:'<p>One application lasts about 2 hours outdoors. Use two finger-lengths for face and neck, and reapply after sweating, swimming or towelling off. Indoors near a window, one morning application is enough. Cloudy days still count — UV passes through cloud.</p>'},
+ {t:'The order actives go on',b:'<p>Thinnest first, thickest last: cleanser, then toner, then watery serums, then treatment (retinol or acid), then moisturiser, then sunscreen in the morning. Wait a minute between layers so each one can settle. Never stack two strong actives in the same routine.</p>'},
+ {t:'When to see a dermatologist',b:'<p class="flag">See a doctor soon if you notice:</p><ul><li>Painful cysts, or spots that scar</li><li>A rash that spreads, blisters or weeps</li><li>Hair falling out in patches</li><li>A mole that changes shape, colour or bleeds</li><li>Any sore that has not healed in 2 weeks</li><li>Skin that burns or stings with every product</li></ul>'},
+ {t:'A routine on a budget',b:'<p>Three products are a complete routine: a gentle cleanser, a moisturiser and a sunscreen — about ₹1,000–₹1,500 for all three in India. Add one active at a time (vitamin C or salicylic acid first), two weeks apart. A ₹400 product you use daily beats a ₹2,000 one you forget.</p>'}
+];
+var AMOUNTS=[
+ {n:'Cleanser',a:'A grape-size dollop',w:'Enough to cover the whole face without a foam mountain.',r:15},
+ {n:'Serum',a:'3–4 drops',w:'Warm between your palms, press onto damp skin.',r:10},
+ {n:'Moisturiser',a:'A coin-size blob',w:'About the size of a ₹5 coin. More in winter, less in summer.',r:17},
+ {n:'Sunscreen',a:'Two finger-lengths',w:'A line along your index and middle fingers — face and neck.',r:22},
+ {n:'Retinol / treatment',a:'A pea-size amount',w:'Less than you think. More only means more irritation.',r:8},
+ {n:'Eye cream',a:'A rice-grain dot',w:'One tiny dot per eye, tapped gently with your ring finger.',r:5}
+];
+function defaultState(){
+  return {
+    v:1, seenIntro:false, coachDone:false, samples:true,
+    quiz:{answers:[],type:null,done:false},
+    routine:{am:[
+      {id:'am1',name:'Gentle cleanser',why:'Washes off the night without stripping',done:false},
+      {id:'am2',name:'Toner',why:'Optional — a light, hydrating layer',done:false},
+      {id:'am3',name:'Vitamin C serum',why:'Brightens and protects against the day',done:false},
+      {id:'am4',name:'Moisturiser',why:'Seals in the moisture',done:false},
+      {id:'am5',name:'Sunscreen SPF 50',why:'The one step you never skip',done:false}],
+    pm:[
+      {id:'pm1',name:'Gentle cleanser',why:'Removes sunscreen, sweat and the day',done:false},
