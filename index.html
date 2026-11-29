@@ -840,3 +840,54 @@ function renderDecoder(){
   var list=INGREDIENTS.filter(function(g){ return !q || g.name.toLowerCase().indexOf(q)>-1; });
   chips.innerHTML=list.length?list.map(function(g){
     return '<button type="button" class="chip'+(g.id===ingSel?' on':'')+'" data-ing="'+g.id+'">'+esc(g.name)+'</button>';
+  }).join(''):'<p class="muted small">No ingredient matches that — try “retinol” or “SPF”.</p>';
+  chips.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click',function(){ ingSel=b.getAttribute('data-ing'); renderDecoder(); });
+  });
+  var g=INGREDIENTS.find(function(x){return x.id===ingSel;})||list[0];
+  var card=document.getElementById('ingCard');
+  if(!g){ card.innerHTML='<p class="muted">Pick an ingredient to decode it.</p>'; return; }
+  card.innerHTML='<div class="eyebrow">Ingredient decoder</div><div class="big">'+esc(g.name)+'</div><dl><dt>What it does</dt><dd>'+esc(g.does)+'</dd><dt>Who it is for</dt><dd>'+esc(g.for)+'</dd><dt>Do not mix it with</dt><dd>'+esc(g.avoid)+'</dd></dl>'+(g.slow?'<div class="warn"><b>Start slow:</b> '+esc(g.slow)+'</div>':'');
+}
+function initDecoder(){
+  document.getElementById('ingSearch').addEventListener('input',renderDecoder);
+}
+/* ---------- diary UI ---------- */
+function renderDiary(){
+  var strip=document.getElementById('diaryStrip');
+  var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var map={}; state.diary.forEach(function(e){ map[e.date]=e; });
+  var cells='';
+  for(var i=6;i>=0;i--){
+    var d=new Date(parseDate(todayStr()).getTime()-i*86400000);
+    var k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    var e=map[k];
+    var cls=e?e.feel:'';
+    if(k===todayStr()) cls+=' today';
+    cells+='<div class="card daybox '+cls+'"><div class="dow">'+days[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div><div class="feel">'+(e?esc(e.feel[0].toUpperCase()+e.feel.slice(1))+' · '+e.breakouts+' spot'+(e.breakouts===1?'':'s'):'—')+'</div></div>';
+  }
+  strip.innerHTML=cells;
+  document.getElementById('diaryStreak').textContent=diaryStreak()+'-day log streak';
+  document.getElementById('checkinDate').textContent=fmtDate(todayStr());
+  var s=diarySummary();
+  var pat=document.getElementById('diaryPattern');
+  var line='';
+  if(s.rough===0) line='No rough days in the last '+s.days+' days — whatever you are doing, it is working.';
+  else if(s.roughLate===s.rough && s.rough>1) line=s.rough+' rough days this week — all after late nights. Sleep shows up on your skin before anything else.';
+  else if(s.roughLate>0) line=s.rough+' rough day'+(s.rough===1?'':'s')+' this week, '+s.roughLate+' after a late night. One pattern worth watching: your sleep.';
+  else line=s.rough+' rough day'+(s.rough===1?'':'s')+' this week. No single pattern stands out yet — keep logging.';
+  pat.innerHTML='<b>The pattern so far:</b> '+esc(line)+' <span class="muted small">Total breakouts this week: '+s.spots+' (about '+(s.spots/s.days).toFixed(1)+' a day). This is a note from your own log, not a diagnosis.</span>';
+  var todayEntry=map[todayStr()];
+  if(todayEntry){
+    document.getElementById('diaryBreakouts').value=todayEntry.breakouts;
+    document.getElementById('diaryNote').value=todayEntry.note;
+    document.querySelectorAll('#feelBtns .feelbtn').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-feel')===todayEntry.feel); });
+  }
+}
+function initDiary(){
+  var feel='okay';
+  document.querySelectorAll('#feelBtns .feelbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      feel=b.getAttribute('data-feel');
+      document.querySelectorAll('#feelBtns .feelbtn').forEach(function(x){ x.classList.toggle('on',x===b); });
+    });
