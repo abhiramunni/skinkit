@@ -613,3 +613,67 @@ function streakDays(){
   if(!state.doneDays[todayStr()]) d=new Date(d.getTime()-86400000);
   while(true){
     var k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    if(state.doneDays[k]){ n++; d=new Date(d.getTime()-86400000); }
+    else break;
+  }
+  return n;
+}
+function diaryStreak(){
+  var map={}; state.diary.forEach(function(e){ map[e.date]=true; });
+  var n=0, d=parseDate(todayStr());
+  while(map[d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())]){ n++; d=new Date(d.getTime()-86400000); }
+  return n;
+}
+function diarySummary(){
+  var rough=0, roughLate=0, spots=0;
+  state.diary.forEach(function(e){
+    spots+=e.breakouts||0;
+    if(e.feel==='rough'){ rough++; if(/late/i.test(e.note||'')) roughLate++; }
+  });
+  return {rough:rough,roughLate:roughLate,spots:spots,days:state.diary.length};
+}
+SK.QUIZ=QUIZ; SK.PRODUCTS=PRODUCTS; SK.INGREDIENTS=INGREDIENTS; SK.GUIDES=GUIDES; SK.AMOUNTS=AMOUNTS;
+SK.quizScore=quizScore; SK.expiryOf=expiryOf; SK.expiryStatus=expiryStatus;
+SK.streakDays=streakDays; SK.diaryStreak=diaryStreak; SK.diarySummary=diarySummary;
+SK.routineDone=routineDone; SK.routineTotal=routineTotal; SK.todayStr=todayStr;
+SK.getState=function(){return state;};
+SK.renderAll=renderAll;
+window.SkinKit=SK;
+/* ---------- quiz UI ---------- */
+var quizStep=0;
+function renderQuiz(){
+  var dots=document.getElementById('quizDots');
+  var body=document.getElementById('quizBody');
+  var res=document.getElementById('quizResult');
+  var next=document.getElementById('quizNext');
+  var back=document.getElementById('quizBack');
+  var reset=document.getElementById('quizReset');
+  var st=document.getElementById('quizState');
+  dots.innerHTML=QUIZ.map(function(_,i){ return '<i class="'+(i<quizStep||state.quiz.done?'done':'')+'"></i>'; }).join('');
+  if(state.quiz.done){
+    var t=state.quiz.type;
+    var r=TYPE_ROUTINE[t];
+    body.innerHTML='';
+    res.innerHTML='<div class="quiz-result"><div class="eyebrow">Your skin type</div><div class="big">'+esc(TYPE_LABEL[t])+' skin</div><p>'+esc(TYPE_BLURB[t])+'</p><p><b>Your starter routine</b></p><p><b>Morning:</b> '+r.am.map(esc).join(' → ')+'</p><p><b>Night:</b> '+r.pm.map(esc).join(' → ')+'</p><p class="small muted">Tap “Use this routine” and your AM/PM lists below switch to it. You can edit any step afterwards.</p><p><button class="btn gold sm" type="button" id="useRoutineBtn">Use this routine</button></p></div>';
+    next.style.display='none'; back.style.display='none'; reset.style.display='';
+    st.textContent=TYPE_LABEL[t]+' skin';
+    var ub=document.getElementById('useRoutineBtn');
+    if(ub) ub.addEventListener('click',function(){
+      state.routine.am=r.am.map(function(n,i){return {id:'am'+(i+1),name:n,why:'From your quiz result',done:false};});
+      state.routine.pm=r.pm.map(function(n,i){return {id:'pm'+(i+1),name:n,why:'From your quiz result',done:false};});
+      save(); renderRoutine(); renderProfile();
+      goTo('routine');
+    });
+    return;
+  }
+  res.innerHTML='';
+  reset.style.display='none';
+  var q=QUIZ[quizStep];
+  body.innerHTML='<div class="q"><h3>Question '+(quizStep+1)+' of '+QUIZ.length+': '+esc(q.q)+'</h3><div class="opts">'+
+    q.opts.map(function(o,i){
+      var sel=state.quiz.answers[quizStep]===i?' on':'';
+      return '<button type="button" class="opt'+sel+'" data-qi="'+i+'">'+esc(o.t)+'</button>';
+    }).join('')+'</div></div>';
+  body.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.quiz.answers[quizStep]=+b.getAttribute('data-qi');
