@@ -281,3 +281,37 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px;colo
 
   <div class="stats">
     <div class="card stat"><div class="n" id="statDone">0 / 8</div><div class="l">routine steps done today</div></div>
+    <div class="card stat"><div class="n" id="statStreak">0 days</div><div class="l">routine streak</div></div>
+    <div class="card stat"><div class="n" id="statSoon">1 expiring soon</div><div class="l">on your shelf</div></div>
+    <div class="card stat"><div class="n" id="statDiary">7 days</div><div class="l">skin diary logged</div></div>
+  </div>
+  <section id="quiz">
+    <div class="sec-head"><div><p class="eyebrow">Step 1 · Know your skin</p><h2>What is your skin type?</h2><p class="muted" style="margin:0">Six honest questions. Answer how your skin actually behaves — not how you wish it did.</p></div><span class="pill amber" id="quizState">Not taken yet</span></div>
+    <div class="card quiz" id="quizCard">
+      <div class="dots" id="quizDots"></div>
+      <div id="quizBody"></div>
+      <div id="quizResult"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn ghost sm" type="button" id="quizBack" style="display:none">Back</button>
+        <button class="btn gold" type="button" id="quizNext">Next question</button>
+        <button class="btn ghost sm" type="button" id="quizReset" style="display:none">Retake quiz</button>
+      </div>
+      <p class="helper" style="margin-top:16px">A quiz is a starting point, not a diagnosis. If your skin is painful, blistered or infected, skip the quiz and see a dermatologist — see the red-flag guide below.</p>
+    </div>
+  </section>
+
+  <section id="routine">
+    <div class="sec-head"><div><p class="eyebrow">Step 2 · Do it twice a day</p><h2>Your AM / PM routine</h2><p class="muted" style="margin:0">Tap a step when it is done. Morning protects, night repairs — sunscreen is the one step you never skip.</p></div><span class="pill green" id="routineDate"></span></div>
+    <div class="timeline">
+      <div class="card daycol am">
+        <div class="colhead"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></span><div><h3 style="margin:0">Morning · AM</h3><div class="small muted">Protect the skin for the day ahead</div></div><span class="pill amber" style="margin-left:auto" id="amCount">0 / 5</span></div>
+        <ul class="steps" id="amSteps"></ul>
+        <div class="addstep"><input id="amNew" type="text" placeholder="Add a morning step…" maxlength="60"><button class="btn sm" type="button" data-add="am">Add</button></div>
+      </div>
+      <div class="card daycol pm">
+        <div class="colhead"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5z"/></svg></span><div><h3 style="margin:0">Night · PM</h3><div class="small muted">Repair while you sleep</div></div><span class="pill terra" style="margin-left:auto" id="pmCount">0 / 3</span></div>
+        <ul class="steps" id="pmSteps"></ul>
+        <div class="addstep"><input id="pmNew" type="text" placeholder="Add a night step…" maxlength="60"><button class="btn sm" type="button" data-add="pm">Add</button></div>
+      </div>
+    </div>
+    <div class="card ringcard">
